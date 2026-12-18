@@ -48,5 +48,17 @@ class Index:
                 raise ValueError("Embedding model changed; rebuild index")
             hits=[{"source":i,"text":t,"score":cosine(vec,json.loads(v))}
                   for i,t,v in db.execute("SELECT * FROM chunks")]
-        return sorted((h for h in hits if h["score"]>=threshold),
-                      key=lambda h:(-h["score"],h["source"]))[:k]
+        ranked = sorted(
+            (h for h in hits if h["score"] >= threshold),
+            key=lambda h: (-h["score"], h["source"])
+        )
+
+        if not ranked:
+            return []
+
+        relative_cutoff = ranked[0]["score"] * 0.82
+
+        return [
+            h for h in ranked
+            if h["score"] >= relative_cutoff
+        ][:k]

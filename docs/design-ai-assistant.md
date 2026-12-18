@@ -48,3 +48,19 @@ Automated tests cover routing, correct cents formatting, filter rejection, no fa
 
 ## 7. Open issues
 No production deployment; default lexical fallback, optional local LLM; simple classifier can misroute or fail to recognize unsupported phrasing; no cross-user sessions; no free-form SQL. The neural model and host integration are optional and require separate smoke tests.
+
+## 8. Relative similarity filtering
+
+Retrieval applies a relative similarity cutoff of 82% of the
+highest-ranked document's score, in addition to the absolute
+minimum similarity threshold.
+
+This reduces weaker retrieved context before LLM generation.
+
+In a verified neural retrieval test, the refund policy scored
+0.783 and an unrelated support document scored 0.551.
+The relative cutoff retained the refund policy and excluded
+the unrelated support document.
+
+This threshold is a heuristic and requires broader evaluation
+before production deployment.
