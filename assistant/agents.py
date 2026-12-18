@@ -1,5 +1,5 @@
 """Bounded agent workflow with no arbitrary model-generated SQL."""
-import re, json
+import re, json, sqlite3
 from decimal import Decimal
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -87,6 +87,6 @@ def orchestrate(question,index,client,llm=None):
     if intent in ("knowledge","both"):
         try:
             result["knowledge"]=knowledge_agent(question,index,llm)
-        except (OSError,ValueError):
+        except (OSError,ValueError,sqlite3.Error):
             result["knowledge"]={"answer":"Knowledge service unavailable. Rebuild the index or check Ollama.","sources":[]}
     return result
