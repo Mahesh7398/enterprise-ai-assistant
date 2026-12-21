@@ -1,5 +1,5 @@
 # Enterprise AI Assistant
-Read-only enterprise analytics and policy assistant for the companion Revenue Lakehouse. No paid API keys.
+Read-only enterprise analytics and policy assistant for the companion Revenue Lakehouse.
 
 ```mermaid
 flowchart TD
